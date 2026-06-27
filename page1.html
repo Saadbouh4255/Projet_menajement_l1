@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradia</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: #ffffff;
+            padding: 40px 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .avatar-icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .welcome-text {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #34495e;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+            color: #333;
+        }
+
+        .input-group input:focus {
+            border-color: #11998e;
+            box-shadow: 0 0 8px rgba(17, 153, 142, 0.2);
+        }
+
+        .hint {
+            display: block;
+            font-size: 0.8rem;
+            color: #e67e22;
+            margin-top: 4px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 15px rgba(56, 239, 125, 0.4);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #11998e;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="avatar-icon">👨‍🎓</div>
+        <h2>Portail Étudiant</h2>
+        <p class="welcome-text">Veuillez saisir vos identifiants pour accéder à Gradia</p>
+
+        <form onsubmit="return validateStudentForm(event)">
+            <div class="input-group">
+                <label for="fullname">Nom Complet</label>
+                <input type="text" id="fullname" placeholder="Votre nom complet" required minlength="6">
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email Universitaire</label>
+                <input type="email" id="email" placeholder="matricule@supnum.mr" 
+                       pattern="[0-9]+@supnum\.mr$" 
+                       title="L'adresse email doit contenir uniquement des chiffres (votre matricule) et se terminer par @supnum.mr" required>
+                <small class="hint">Exemple: 25074@supnum.mr</small>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" placeholder="••••••••" required minlength="8">
+            </div>
+
+            <div class="input-group">
+                <label for="phone">Numéro de Téléphone</label>
+                <input type="text" id="phone" placeholder="Votre numéro (chiffres uniquement)" 
+                       pattern="[0-9]{8,15}" 
+                       title="Veuillez entrer uniquement des chiffres" required>
+                <small class="hint">Chiffres uniquement, sans espaces ni lettres</small>
+            </div>
+
+            <button type="submit" class="submit-btn">Se connecter en toute sécurité</button>
+        </form>
+
+        <a href="#" onclick="window.history.back(); return false;" class="back-link">← Retour à la page d'accueil</a>
+    </div>
+
+    <script>
+        function validateStudentForm(event) {
+            const emailInput = document.getElementById('email').value;
+            const phoneInput = document.getElementById('phone').value;
+
+            // 1. الفحص الصارم للتأكد من أن بريد التلميذ يبدأ بأرقام فقط
+            const usernamePart = emailInput.split('@')[0];
+            const isNumeric = /^\d+$/.test(usernamePart);
+
+            if (!isNumeric) {
+                event.preventDefault();
+                alert("Erreur : L'e-mail de l'étudiant doit commencer par votre matricule (chiffres uniquement). Exemple : 25074@supnum.mr");
+                document.getElementById('email').focus();
+                return false;
+            }
+
+            // 2. التحقق من امتداد النطاق الخاص بالمؤسسة
+            if (!emailInput.endsWith('@supnum.mr')) {
+                event.preventDefault();
+                alert('Désolé, vous devez utiliser un email se terminant par @supnum.mr !');
+                return false;
+            }
+
+            // 3. تأكيد حماية الهاتف ومنع الحروف نهائياً
+            if (isNaN(phoneInput)) {
+                event.preventDefault();
+                alert('Erreur de sécurité : Le numéro de téléphone doit contenir uniquement des chiffres !');
+                return false;
+            }
+
+            alert('Connexion réussie ! Redirection en cours...');
+            return true;
+        }
+    </script>
+
+</body>
+</html>
